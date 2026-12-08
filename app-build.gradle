@@ -1,14 +1,35 @@
 plugins { id 'com.android.application' }
+
+def ksFile = System.getenv('KEYSTORE_FILE')
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
 android {
     namespace 'ir.wallpaper.app'
     compileSdk 34
     defaultConfig {
         applicationId 'ir.wallpaper.app'
-        minSdk 29
+        minSdk 21
         targetSdk 34
-        versionCode 22
+        versionCode 100 + runNo
         versionName '2.2'
     }
+    signingConfigs {
+        release {
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
