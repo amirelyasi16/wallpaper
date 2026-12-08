@@ -12,4 +12,7 @@ jobs:
           mkdir -p app/src/main/assets app/src/main/res/mipmap-xxxhdpi app/src/main/res/values app/src/main/java/ir/wallpaper/app
           mv index.html app/src/main/assets/
           mv ic_launcher.png app/src/main/res/mipmap-xxxhdpi/
-          mv Androi
+          mv AndroidManifest.xml app/src/main/
+          mv MainActivity.java app/src/main/java/ir/wallpaper/app/
+          mv styles.xml app/src/main/res/values/
+          mv root-build.gradle build.gradle
